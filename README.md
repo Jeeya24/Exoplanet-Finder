@@ -1,11 +1,6 @@
 # Exoplanet-Finder
  A neural network that hunts for exoplanets in NASA’s Kepler data, then gets tested on TESS, a telescope it has never seen. A 1D convolutional neural network (PyTorch) classifies folded light-curve dips as real planets or false alarms, with zero retraining on the TESS side. 🔭🪐
 
-# Exoplanet Finder
-
-Telling real planets apart from false alarms in NASA Kepler data with a logistic regression
-model and a neural network, then testing both on a different telescope (TESS).
-
 ![Example: a real planet vs. a false positive](results/clean_fold_steps.png)
 
 ## What it does
