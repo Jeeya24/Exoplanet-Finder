@@ -1,0 +1,5 @@
+model,test set,n,accuracy,precision,recall,TP,FP,FN,TN
+simple model,all,159,0.779874213836478,0.7319587628865979,0.8875,71,26,9,53
+CNN,all,159,0.8742138364779874,0.875,0.875,70,10,10,69
+simple model,without mostly_interpolated,157,0.7834394904458599,0.7395833333333334,0.8875,71,25,9,52
+CNN,without mostly_interpolated,157,0.8726114649681529,0.875,0.875,70,10,10,67

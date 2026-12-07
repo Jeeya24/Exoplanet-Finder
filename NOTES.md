@@ -24,3 +24,8 @@ I use AI tools all the time, but I didn't really understand how a neural network
 - Loss 0.693 → 0.634. Test: accuracy 0.78, precision 0.73, recall 0.89
 - Weights: depth −0.53, duration −0.51, period +0.64 (deep/long dips → fake)
 - Mistakes are mostly false alarms (26 FP vs 9 FN): ~1/3 of fakes look like planets in these 3 numbers, same as my EDA showed. A straight-line model can't catch fakes at both extremes. The CNN needs the dip shape
+
+## Dec 7: CNN
+- Test result: CNN acc 0.874, prec 0.875, rec 0.875 vs simple model 0.780 / 0.732 / 0.888
+- False alarms 26 → 10: the dip shape catches fakes the 3 numbers can't. Recall about the same
+- Removing the 2 interpolated test signals barely changed anything
