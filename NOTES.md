@@ -29,3 +29,26 @@ I use AI tools all the time, but I didn't really understand how a neural network
 - Test result: CNN acc 0.874, prec 0.875, rec 0.875 vs simple model 0.780 / 0.732 / 0.888
 - False alarms 26 → 10: the dip shape catches fakes the 3 numbers can't. Recall about the same
 - Removing the 2 interpolated test signals barely changed anything
+
+## Step 6: what the CNN learned
+
+- The CNN basically learned: U-shaped (flat bottom) = planet, V-shaped = fake, no clear dip = fake.
+- Caught fakes: e.g. K06508.01 is a clear V (eclipsing binary). Others were just noise
+  with no real dip. The simple model couldn't see either, it only had 3 numbers.
+- False alarms: several (e.g. K01230.01, p=0.92) look exactly like planets. I couldn't tell
+  them apart by eye either, so NASA must have used info that isn't in the light curve.
+- Missed planets: K00614.01 is V-shaped, probably a grazing transit, so the CNN's
+  "V = fake" rule failed. A few others were near misses (p = 0.42–0.50).
+  K01837.02 is too small to see at all.
+- Takeaway: shape gets you a long way (78% -> 87%), but the last errors need
+  information that isn't in the dip.
+
+
+  ## Planet sizes
+- R_planet = R_star × √depth (depth = fraction of the star's disc blocked).
+- Matches NASA within 20% for 99% of 400 planets; mine is ~8% too big on average.
+- Why: limb darkening, since the star's centre is brighter than its edge. Planets crossing the
+  middle make deeper dips, so they look bigger (ratio 1.10). Ones near the edge
+  look smaller (0.85).
+- Grazing transits (planet only clips the edge) break the formula: depth no longer
+  gives the size. KOI-3130.01 is one of these, and the CNN missed it too.
